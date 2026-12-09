@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abhay Bibeesh | BCA Student Portfolio</title>
+  <meta name="description" content="Portfolio of a first-year BCA student: skills, achievements, projects, certifications and activities.">
+  <!-- Emoji favicon, no extra file needed -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/azonix" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#home">Skip to content</a>
+
+  <!-- Binary Matrix Rain background canvas -->
+  <canvas id="matrixCanvas" class="matrix-canvas" aria-hidden="true"></canvas>
+
+  <!-- Confetti, cursor trail & click burst overlay canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <nav class="nav container" aria-label="Main navigation">
+      <!-- TODO: change "AB" to your initials if needed -->
+      <a href="#home" class="logo" aria-label="Go to top">
+        <span class="logo-mark" id="logoMark" title="Click for a surprise">AB</span>
+        <span class="logo-text">Abhay Bibeesh</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#activities" class="nav-link">Activities</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="cmdBtn" type="button" aria-label="Open quick menu (Ctrl+K)" title="Quick Search & Actions (Ctrl+K)">
+          <span class="cmd-icon">⌘</span>
+          <span class="cmd-label">Menu</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn icon-btn-code" id="matrixToggle" type="button" aria-label="Toggle binary matrix rain" aria-pressed="true" title="Toggle Binary Matrix Rain">01</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">🌙</button>
+        <button class="icon-btn hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-aurora" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+      </div>
+
+      <!-- 3D Iridescent Liquid Silk Sculpture (decorative theme visual) -->
+      <div class="liquid-art liquid-hero" aria-hidden="true">
+        <svg viewBox="0 0 720 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="liqGlowH" cx="52%" cy="52%" r="50%">
+              <stop offset="0%" stop-color="#8B2CFF" stop-opacity="0.65"/>
+              <stop offset="48%" stop-color="#3B4BFF" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#040208" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="liqGrad1" x1="12%" y1="15%" x2="88%" y2="85%">
+              <stop offset="0%" stop-color="#3D38FF"/>
+              <stop offset="38%" stop-color="#7B2EFF"/>
+              <stop offset="70%" stop-color="#F032D4"/>
+              <stop offset="92%" stop-color="#FF9F84"/>
+              <stop offset="100%" stop-color="#FFE7DC"/>
+            </linearGradient>
+            <linearGradient id="liqGrad2" x1="80%" y1="10%" x2="15%" y2="90%">
+              <stop offset="0%" stop-color="#FF68E6"/>
+              <stop offset="42%" stop-color="#6A48FF"/>
+              <stop offset="78%" stop-color="#2244FF"/>
+              <stop offset="100%" stop-color="#FF9C84"/>
+            </linearGradient>
+            <linearGradient id="liqSpec" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+              <stop offset="45%" stop-color="#FFB6A3" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="liqBlurSoft" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="14"/>
+            </filter>
+            <filter id="liqBlurTiny" x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur stdDeviation="4"/>
+            </filter>
+          </defs>
+          <circle cx="380" cy="360" r="320" fill="url(#liqGlowH)"/>
+          <path d="M510 88C592 64 652 132 618 220C585 305 645 362 560 442C475 522 395 572 302 604C212 634 152 570 198 484C244 398 188 342 268 258C348 174 428 112 510 88Z" fill="url(#liqGrad1)" opacity="0.88"/>
+          <path d="M488 122C560 112 588 184 538 258C488 332 528 398 446 462C364 526 278 566 226 528C174 490 228 408 286 332C344 256 416 132 488 122Z" fill="url(#liqGrad2)" opacity="0.78"/>
+          <path d="M548 140C592 178 552 268 480 342C408 416 346 492 252 544C210 568 184 548 214 492C258 412 318 352 384 268C450 184 504 102 548 140Z" fill="url(#liqSpec)" filter="url(#liqBlurSoft)" opacity="0.65"/>
+          <path d="M518 118C570 148 542 238 470 318C398 398 318 468 238 538" stroke="url(#liqSpec)" stroke-width="10" stroke-linecap="round" filter="url(#liqBlurTiny)" opacity="0.8"/>
+          <path d="M362 192C434 166 472 222 414 298C356 374 282 406 232 468" stroke="#FFE1D4" stroke-width="4.5" stroke-linecap="round" filter="url(#liqBlurTiny)" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <!-- Subtle decorative edge ticks -->
+      <div class="hero-edge-ticks" aria-hidden="true">
+        <span class="active"></span><span></span><span></span>
+      </div>
+
+      <!-- Floating programming symbols (decorative) -->
+      <div class="floaters" aria-hidden="true">
+        <span style="--x:8%;  --y:18%; --d:0s;">&lt;/&gt;</span>
+        <span style="--x:82%; --y:12%; --d:1.2s;">{ }</span>
+        <span style="--x:90%; --y:62%; --d:2.4s;">#</span>
+        <span style="--x:4%;  --y:70%; --d:0.6s;">01</span>
+        <span style="--x:46%; --y:90%; --d:1.8s;">;</span>
+        <span style="--x:68%; --y:84%; --d:3s;">( )</span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <button class="status-pill hero-stagger" id="statusPill" type="button" title="Click to cycle status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Exploring Python &amp; Game Dev</span>
+            <span class="status-swap" aria-hidden="true">↻</span>
+          </button>
+
+          <p class="hero-hello hero-stagger">Hi, I'm</p>
+          <h1 class="hero-name hero-stagger">Abhay Bibeesh</h1>
+          <p class="hero-role hero-stagger">BCA 1st-Year Student</p>
+          <p class="hero-college hero-stagger">📍 Jain University, Kochi</p>
+          <p class="hero-intro hero-stagger">An enthusiastic BCA student passionate about programming, technology, problem-solving, and building creative digital solutions. Currently exploring the world of computer science and developing practical skills through projects and continuous learning.</p>
+
+          <div class="btn-row hero-stagger">
+            <button class="btn btn-primary btn-pill-cap magnetic" id="resumeBtn" type="button">
+              <span>Download Resume</span>
+              <span class="btn-cap" aria-hidden="true">↓</span>
+            </button>
+            <a class="btn btn-outline magnetic" href="#projects">View My Projects</a>
+            <button class="btn btn-ghost magnetic" id="playFeaturedBtn" type="button">▶ Play Mini-Game</button>
+          </div>
+
+          <div class="social-row hero-stagger">
+            <!-- TODO: put your real profile links in these two href values -->
+            <a class="social-link" href="https://github.com/abhayayeee" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="social-link" href="https://www.linkedin.com/in/abhay-bibeesh-a31650422/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-stagger">
+          <div class="avatar-orbit" id="avatarOrbit">
+            <div class="orbit-ring" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring-2" aria-hidden="true"></div>
+            <!-- Profile photo: profile.jpg (replace the file to change it) -->
+            <img class="avatar" alt="Portrait of Abhay Bibeesh" src="profile.jpg">
+            <span class="avatar-badge" aria-hidden="true">🚀 BCA '29</span>
+          </div>
+
+          <!-- Interactive "code window" with typing animation and live Run button -->
+          <div class="code-card" id="heroCodeCard" aria-label="Interactive code snippet about what I am learning">
+            <div class="code-bar">
+              <div class="code-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="code-filename">student.js</span>
+              <button class="code-run-btn" id="runCodeBtn" type="button" title="Run snippet">▶ Run</button>
+            </div>
+            <pre><code><span class="c-key">const</span> student = {
+  course: <span class="c-str">"BCA"</span>,
+  year: <span class="c-num">1</span>,
+  learning: <span class="c-str">"<span id="typed"></span><span class="cursor">|</span>"</span>
+};</code></pre>
+            <div class="code-output" id="codeOutput" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll down to About section">
+        <span class="scroll-ring-badge" aria-hidden="true">
+          <svg class="scroll-ring-svg" viewBox="0 0 100 100">
+            <defs>
+              <path id="scrollCirclePath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/>
+            </defs>
+            <text class="scroll-ring-text">
+              <textPath href="#scrollCirclePath">SCROLL TO EXPLORE • SCROLL TO EXPLORE • </textPath>
+            </text>
+          </svg>
+          <span class="scroll-arrow-center">↓</span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ============ INTERACTIVE TECH TICKER ============ -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <span>🐍 Python</span>
+        <span>🎮 Game Dev</span>
+        <span>🎨 UI Design</span>
+        <span>🌐 HTML &amp; CSS</span>
+        <span>⚡ JavaScript</span>
+        <span>🧩 Scratch</span>
+        <span>🗄️ MySQL</span>
+        <span>💡 Problem Solving</span>
+        <span>🏆 Little KITEs A-Grade</span>
+        <span>🐍 Python</span>
+        <span>🎮 Game Dev</span>
+        <span>🎨 UI Design</span>
+        <span>🌐 HTML &amp; CSS</span>
+        <span>⚡ JavaScript</span>
+        <span>🧩 Scratch</span>
+        <span>🗄️ MySQL</span>
+        <span>💡 Problem Solving</span>
+        <span>🏆 Little KITEs A-Grade</span>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="liquid-art liquid-about" aria-hidden="true">
+        <svg viewBox="0 0 680 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="liqGlowA" cx="42%" cy="50%" r="52%">
+              <stop offset="0%" stop-color="#9333EA" stop-opacity="0.58"/>
+              <stop offset="50%" stop-color="#4F46E5" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#040208" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="liqAbout1" x1="10%" y1="5%" x2="90%" y2="95%">
+              <stop offset="0%" stop-color="#A855F7"/>
+              <stop offset="45%" stop-color="#7E22CE"/>
+              <stop offset="78%" stop-color="#E879F9"/>
+              <stop offset="100%" stop-color="#FFB296"/>
+            </linearGradient>
+            <linearGradient id="liqAbout2" x1="20%" y1="90%" x2="85%" y2="10%">
+              <stop offset="0%" stop-color="#FFB799"/>
+              <stop offset="35%" stop-color="#C084FC"/>
+              <stop offset="75%" stop-color="#6366F1"/>
+              <stop offset="100%" stop-color="#F0ABFC"/>
+            </linearGradient>
+            <filter id="liqBlurAbout" x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur stdDeviation="4"/>
+            </filter>
+          </defs>
+          <circle cx="300" cy="340" r="300" fill="url(#liqGlowA)"/>
+          <path d="M180 76C235 64 218 148 286 196C354 244 472 268 486 382C500 496 422 612 288 608C154 604 68 486 78 364C88 242 125 88 180 76Z" fill="url(#liqAbout1)" opacity="0.82"/>
+          <path d="M160 120C214 148 202 222 266 276C330 330 432 356 426 456C420 556 312 586 218 548C124 510 108 398 128 308C148 218 106 92 160 120Z" fill="url(#liqAbout2)" opacity="0.68"/>
+          <path d="M168 180C226 238 338 302 388 416C426 502 346 568 242 560" stroke="#FFE5DA" stroke-width="8" stroke-linecap="round" filter="url(#liqBlurAbout)" opacity="0.65"/>
+        </svg>
+      </div>
+      <div class="container">
+        <header class="section-head reveal" data-watermark="ABOUT">
+          <span class="section-eyebrow">01 · Story &amp; Mindset</span>
+          <h2 class="section-title">About me</h2>
+          <p class="section-sub">A first-year student with a lot of curiosity and a growing list of things built.</p>
+        </header>
+
+        <!-- TODO: replace each paragraph with your own words -->
+        <div class="about-grid">
+          <article class="card about-card spotlight reveal">
+            <span class="card-icon" aria-hidden="true">🎓</span>
+            <h3>Education</h3>
+            <p>I am a first-year BCA student at Jain University, Kochi. I have completed my 10th and 12th and am now building my foundation in computer science.</p>
+          </article>
+          <article class="card about-card spotlight reveal">
+            <span class="card-icon" aria-hidden="true">🧭</span>
+            <h3>Why I chose BCA</h3>
+            <p>[Write one or two lines: what made you pick computer applications over other courses?]</p>
+          </article>
+          <article class="card about-card spotlight reveal">
+            <span class="card-icon" aria-hidden="true">🕹️</span>
+            <h3>Interest in computer science</h3>
+            <p>I enjoy understanding how software works, and gaming is what first got me curious about how games are made.</p>
+          </article>
+          <article class="card about-card spotlight reveal">
+            <span class="card-icon" aria-hidden="true">💻</span>
+            <h3>Programming interests</h3>
+            <p>Python is my main language right now. I also enjoy designing and game development, and I like turning small ideas into working programs.</p>
+          </article>
+          <article class="card about-card spotlight reveal">
+            <span class="card-icon" aria-hidden="true">🎯</span>
+            <h3>Learning goals</h3>
+            <p>This year I want to get strong in programming basics, finish a few real projects and try my first hackathon.</p>
+          </article>
+          <article class="card about-card spotlight reveal">
+            <span class="card-icon" aria-hidden="true">☁️</span>
+            <h3>Career aspirations</h3>
+            <p>I am still exploring. Software development, data and cloud all sound interesting, and I want to keep an open mind.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <header class="section-head reveal" data-watermark="SKILLS">
+          <span class="section-eyebrow">02 · Toolkit</span>
+          <h2 class="section-title">Technical skills</h2>
+          <p class="section-sub">Honest levels for a student who is still learning. Use Edit skills to adjust levels, add new skills, or remove anything you have not learned yet.</p>
+        </header>
+
+        <div class="skills-toolbar reveal">
+          <button class="btn btn-outline btn-small" id="editSkillsBtn" type="button" aria-pressed="false">Edit skills</button>
+          <button class="btn btn-ghost btn-small" id="resetSkillsBtn" type="button" hidden>Reset to defaults</button>
+          <p class="hint" id="skillsHint" hidden>Edit mode: drag sliders, add a new skill below, or press × to remove one. Saved in this browser only.</p>
+        </div>
+
+        <form class="card add-skill-form" id="addSkillForm" hidden>
+          <div class="add-skill-row">
+            <input type="text" id="newSkillName" placeholder="Skill name (e.g. HTML/CSS)" required maxlength="40" aria-label="New skill name">
+            <input type="text" id="newSkillGroup" placeholder="Group (e.g. Web)" value="Programming" required maxlength="30" aria-label="Skill group">
+            <label class="range-inline">
+              <span>Level: <strong id="newSkillLevelVal">50%</strong></span>
+              <input type="range" id="newSkillLevel" min="5" max="100" step="5" value="50">
+            </label>
+            <button class="btn btn-primary btn-small" type="submit">+ Add Skill</button>
+          </div>
+        </form>
+
+        <div class="skills-grid" id="skillsGrid"><!-- Filled by script.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS (most important section) ============ -->
+    <section class="section achievements" id="achievements">
+      <div class="container">
+        <header class="section-head reveal" data-watermark="MILESTONES">
+          <span class="section-eyebrow">03 · Milestones</span>
+          <h2 class="section-title">Achievements</h2>
+          <p class="section-sub">Everything below marked <strong>Sample</strong> is a placeholder. Replace it with real achievements, and delete what does not apply to you.</p>
+        </header>
+
+        <!-- Category tiles double as filters. Built by script.js -->
+        <div class="ach-filters reveal" id="achFilters" role="group" aria-label="Filter achievements by category"></div>
+
+        <div class="ach-grid" id="achGrid"><!-- Filled by script.js --></div>
+        <p class="empty-note" id="achEmpty" hidden>No achievements in this category yet. Add one in script.js.</p>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <header class="section-head reveal" data-watermark="PROJECTS">
+          <span class="section-eyebrow">04 · Interactive Showcase</span>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-sub">Filter by tech stack, inspect what I learned, or click <strong>Live Demo</strong> to try built-in interactive demos right here!</p>
+        </header>
+
+        <div class="project-filters reveal" id="projectFilters" role="group" aria-label="Filter projects by technology"><!-- Filled by script.js --></div>
+
+        <div class="project-grid" id="projectGrid"><!-- Filled by script.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <header class="section-head reveal" data-watermark="CREDENTIALS">
+          <span class="section-eyebrow">05 · Credentials</span>
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-sub">Placeholders only. Click any card to inspect its interactive holographic preview.</p>
+        </header>
+        <div class="cert-grid" id="certGrid"><!-- Filled by script.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ WORKSHOPS & ACTIVITIES ============ -->
+    <section class="section section-alt" id="activities">
+      <div class="container">
+        <header class="section-head reveal" data-watermark="ACTIVITIES">
+          <span class="section-eyebrow">06 · Involvement</span>
+          <h2 class="section-title">Workshops and activities</h2>
+          <p class="section-sub">A timeline of what I have joined, with sample entries to replace.</p>
+        </header>
+        <ol class="timeline" id="activityTimeline"><!-- Filled by script.js --></ol>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section" id="education">
+      <div class="container">
+        <header class="section-head reveal" data-watermark="EDUCATION">
+          <span class="section-eyebrow">07 · Academic Path</span>
+          <h2 class="section-title">Education</h2>
+        </header>
+        <!-- TODO: edit the details below -->
+        <ol class="timeline" id="educationTimeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-date">Now</span>
+            <div class="card spotlight">
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <p class="meta">First Year · Jain University, Kochi</p>
+              <p>Jain University, Kochi. Expected graduation: [YEAR].</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-date">Completed</span>
+            <div class="card spotlight">
+              <h3>Class 12 (Higher Secondary)</h3>
+              <p class="meta">[YOUR SCHOOL NAME] · [YEAR]</p>
+              <p>[Stream and result, if you want to share them.]</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-date">Completed</span>
+            <div class="card spotlight">
+              <h3>Class 10 (SSLC)</h3>
+              <p class="meta">[YOUR SCHOOL NAME] · [YEAR]</p>
+              <p>[Result, if you want to share it.]</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <header class="section-head reveal" data-watermark="CONTACT">
+          <span class="section-eyebrow">08 · Say Hello</span>
+          <h2 class="section-title">Contact</h2>
+          <p class="section-sub">Open to learning opportunities, study groups and friendly collaboration.</p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <!-- TODO: put your real details here -->
+            <ul class="contact-list card spotlight">
+              <li>
+                <span>Email</span>
+                <div class="contact-copy-row">
+                  <a id="contactEmailLink" href="mailto:your.email@example.com">your.email@example.com</a>
+                  <button class="copy-btn" id="copyEmailBtn" type="button" aria-label="Copy email address">Copy</button>
+                </div>
+              </li>
+              <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">linkedin.com/in/YOUR-USERNAME</a></li>
+              <li><span>GitHub</span><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">github.com/YOUR-USERNAME</a></li>
+              <li><span>Location</span>[Your city, state]</li>
+            </ul>
+          </div>
+
+          <form class="card spotlight contact-form reveal" id="contactForm" novalidate>
+            <div class="field">
+              <label for="cName">Name</label>
+              <input id="cName" name="name" type="text" autocomplete="name" placeholder="Your name">
+              <p class="error" id="errName" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="cEmail">Email</label>
+              <input id="cEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              <p class="error" id="errEmail" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="cSubject">Subject</label>
+              <input id="cSubject" name="subject" type="text" placeholder="Project collab, study group, or hello">
+              <p class="error" id="errSubject" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="cMessage">Message <span class="char-count" id="msgCharCount">0 chars</span></label>
+              <textarea id="cMessage" name="message" rows="5" placeholder="Write your message here..."></textarea>
+              <p class="error" id="errMessage" role="alert"></p>
+            </div>
+            <button class="btn btn-primary magnetic" type="submit">Open in my email app</button>
+            <p class="hint">This site has no server. After the checks pass, your own email app opens with the message filled in.</p>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>© <span id="year"></span> Abhay Bibeesh. Built with HTML, CSS and JavaScript.</p>
+      <div class="footer-links">
+        <button class="footer-action" id="footerConfettiBtn" type="button">🎉 Celebrate</button>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back-to-top button -->
+  <button class="to-top magnetic" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
+
+  <!-- Small message popup -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Certificate preview popup -->
+  <div class="modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-box">
+      <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Close preview">✕</button>
+      <div class="modal-image cert-foil" id="modalImage" role="img" aria-label="Certificate preview">
+        <div class="cert-mockup">
+          <span class="cert-seal">🏅</span>
+          <span class="cert-kicker">CERTIFICATE OF COMPLETION</span>
+          <strong id="certMockTitle">Certificate</strong>
+          <small>Awarded to Abhay Bibeesh</small>
+          <span class="cert-mock-org" id="certMockOrg">Issuing Organisation</span>
+        </div>
+      </div>
+      <h3 id="modalTitle"></h3>
+      <p class="meta" id="modalMeta"></p>
+      <a class="btn btn-primary btn-small" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">Open certificate link</a>
+    </div>
+  </div>
+
+  <!-- Interactive Project Demo Modal -->
+  <div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle" hidden>
+    <div class="modal-box modal-box-wide">
+      <button class="icon-btn modal-close" id="demoModalClose" type="button" aria-label="Close interactive demo">✕</button>
+      <div class="demo-header">
+        <span class="badge">Interactive Demo</span>
+        <h3 id="demoModalTitle">Project Demo</h3>
+        <p class="meta" id="demoModalSub"></p>
+      </div>
+      <div class="demo-stage" id="demoStage"></div>
+    </div>
+  </div>
+
+  <!-- Quick Command Palette (Ctrl+K) -->
+  <div class="modal" id="cmdModal" role="dialog" aria-modal="true" aria-labelledby="cmdInput" hidden>
+    <div class="modal-box cmd-box">
+      <div class="cmd-head">
+        <span aria-hidden="true">⌘</span>
+        <input type="text" id="cmdInput" placeholder="Jump to section, launch a game, or toggle theme..." autocomplete="off">
+        <button class="icon-btn" id="cmdClose" type="button" aria-label="Close quick menu">✕</button>
+      </div>
+      <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+      <div class="cmd-foot">
+        <span>↑↓ Navigate</span>
+        <span>↵ Run</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
